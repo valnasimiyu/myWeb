@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Greeks Explained</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --ink: #e6ebf5;
+      --muted: #64748b;
+      --line: #26324f;
+      --panel: #11182b;
+      --blue: #2563eb;
+      --green: #16845b;
+      --red: #c83e4d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--bg);
+      font-family:'Crimson Pro', Georgia, serif;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 40px auto;
+      padding: 48px;
+      background: var(--bg);
+      border-radius: 18px;
+      box-shadow: 0 14px 40px rgba(23, 32, 51, 0.09);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 42px;
+      line-height: 1.15;
+    }
+
+    h2 {
+      margin-top: 42px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 26px;
+    }
+
+    h3 {
+      margin: 20px 0 6px;
+      font-size: 18px;
+    }
+
+    p { margin: 10px 0; }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .formula {
+      margin: 16px 0;
+      padding: 15px 18px;
+      overflow-x: auto;
+      background: var(--panel);
+      border-left: 4px solid var(--blue);
+      border-radius: 6px;
+      font-family: "Times New Roman", serif;
+      font-size: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .card {
+      padding: 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--blue);
+      font-size: 20px;
+    }
+
+    .positive { color: var(--green); }
+    .negative { color: var(--red); }
+
+    table {
+      width: 100%;
+      margin-top: 18px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border: 1px solid var(--line);
+    }
+
+    th {
+      background: var(--panel);
+    }
+
+    code {
+      padding: 2px 5px;
+      background: #edf2f7;
+      border-radius: 4px;
+    }
+
+    ul, ol {
+      padding-left: 24px;
+    }
+
+    @media (max-width: 700px) {
+      main {
+        margin: 0;
+        padding: 24px 18px;
+        border-radius: 0;
+      }
+
+      h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>The Greeks Explained</h1>
+    <p class="subtitle">Intuition behind options sensitivities</p>
+
+    <p>
+      The Greeks measure how an option's value reacts to changes in market variables.
+      They provide the risk and hedging framework used to translate option exposure
+      into stock, volatility, and time risk.
+    </p>
+
+    <div class="formula">
+      P&amp;L &asymp;
+      &Delta;&Delta;S +
+      <sup>1</sup>/<sub>2</sub>&Gamma;(ΔS)<sup>2</sup> +
+      Vega Δ&sigma; +
+      Theta Δt +
+      Rho Δr
+    </div>
+
+    <h2>1. Delta: Directional Exposure</h2>
+
+    <div class="formula">
+      &Delta; = &partial;V / &partial;S
+    </div>
+
+    <p>
+      Delta measures how much the option value changes for a $1 move in the underlying.
+      It also approximates the hedge ratio: a call with delta 0.40 requires
+      approximately 40 shares of short stock per 100 contracts to become
+      delta-neutral.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <strong>Call</strong>
+        <p class="positive">Positive delta: 0 to 1</p>
+        <p>Gains as the stock rises.</p>
+      </div>
+      <div class="card">
+        <strong>Put</strong>
+        <p class="negative">Negative delta: −1 to 0</p>
+        <p>Gains as the stock falls.</p>
+      </div>
+      <div class="card">
+        <strong>At-the-money</strong>
+        <p>Approximately ±0.50</p>
+        <p>Most sensitive near the strike.</p>
+      </div>
+      <div class="card">
+        <strong>Deep out-of-the-money</strong>
+        <p>Delta approaches zero.</p>
+        <p>Exercise is unlikely.</p>
+      </div>
+    </div>
+
+    <h2>2. Gamma: Curvature</h2>
+
+    <div class="formula">
+      &Gamma; = &partial;<sup>2</sup>V / &partial;S<sup>2</sup>
+      = &partial;&Delta; / &partial;S
+    </div>
+
+    <p>
+      Gamma measures how quickly delta changes. It represents the curvature of
+      the option's value curve and determines how nonlinear the position becomes.
+    </p>
+
+    <ul>
+      <li><strong>Long gamma:</strong> benefits from large stock moves.</li>
+      <li><strong>Short gamma:</strong> suffers from large stock moves.</li>
+      <li>Gamma is highest near the money.</li>
+      <li>Gamma generally accelerates near expiration.</li>
+    </ul>
+
+    <h2>3. Theta: Time Decay</h2>
+
+    <div class="formula">
+      Theta = &partial;V / &partial;t
+    </div>
+
+    <p>
+      Theta measures how much option value changes as time passes, with other variables
+      held constant. It is usually negative for option buyers and positive for
+      option sellers.
+    </p>
+
+    <p>
+      At-the-money options usually lose the most dollar value per day because they
+      contain the greatest amount of extrinsic or uncertainty value.
+    </p>
+
+    <h2>4. Vega: Volatility Sensitivity</h2>
+
+    <div class="formula">
+      Vega = &partial;V / &partial;&sigma;
+    </div>
+
+    <p>
+      Vega measures sensitivity to implied volatility. Long calls and long puts
+      generally have positive vega: higher volatility increases their value.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <strong>High Vega</strong>
+        <p>At-the-money, long-dated options.</p>
+      </div>
+      <div class="card">
+        <strong>Low Vega</strong>
+        <p>Deep in- or out-of-the-money, short-dated options.</p>
+      </div>
+    </div>
+
+    <h2>5. Rho: Interest-Rate Sensitivity</h2>
+
+    <div class="formula">
+      Rho = &partial;V / &partial;r
+    </div>
+
+    <p>
+      Rho measures sensitivity to the risk-free interest rate. Calls generally
+      have positive rho and puts generally have negative rho.
+    </p>
+
+    <p>
+      Rho is usually less important for short-dated equity options than delta,
+      gamma, theta, and vega, but becomes significant for long-dated options.
+    </p>
+
+    <h2>6. Practical Greek Relationships</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Greek</th>
+          <th>Measures</th>
+          <th>Typical intuition</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Delta</strong></td>
+          <td>Change in stock price</td>
+          <td>Directional exposure</td>
+        </tr>
+        <tr>
+          <td><strong>Gamma</strong></td>
+          <td>Change in delta</td>
+          <td>Convexity or curvature</td>
+        </tr>
+        <tr>
+          <td><strong>Theta</strong></td>
+          <td>Change in time</td>
+          <td>Cost or reward of waiting</td>
+        </tr>
+        <tr>
+          <td><strong>Vega</strong></td>
+          <td>Change in volatility</td>
+          <td>Exposure to uncertainty</td>
+        </tr>
+        <tr>
+          <td><strong>Rho</strong></td>
+          <td>Change in interest rates</td>
+          <td>Financing sensitivity</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>7. Secondary Greeks</h2>
+
+    <div class="grid">
+      <div class="card">
+        <strong>Charm</strong>
+        <p>Measures how delta changes as time passes.</p>
+      </div>
+      <div class="card">
+        <strong>Vanna</strong>
+        <p>Measures the relationship between spot and volatility.</p>
+      </div>
+      <div class="card">
+        <strong>Vomma</strong>
+        <p>Measures how vega changes as volatility changes.</p>
+      </div>
+      <div class="card">
+        <strong>Speed</strong>
+        <p>Measures how gamma changes as the stock moves.</p>
+      </div>
+    </div>
+
+    <h2>Core Mental Model</h2>
+
+    <ul>
+      <li><strong>Delta:</strong> Stock exposure.</li>
+      <li><strong>Gamma:</strong> Speed and curvature of delta.</li>
+      <li><strong>Theta:</strong> Cost of time.</li>
+      <li><strong>Vega:</strong> Exposure to volatility.</li>
+      <li><strong>Rho:</strong> Exposure to financing rates.</li>
+      <li><strong>Long gamma:</strong> Usually long convexity and short theta.</li>
+      <li><strong>Short gamma:</strong> Usually short convexity and long theta.</li>
+    </ul>
+  </main>
+</body>
+</html>

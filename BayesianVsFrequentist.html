@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bayesian vs. Frequentist: A Quant's Perspective</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #11182b;
+      --text: #eef2ff;
+      --muted: #aab4d1;
+      --accent: #65d6ad;
+      --accent-2: #829cff;
+      --line: #26324f;
+      --warning: #ffc875;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(101, 214, 173, 0.10),
+          transparent 28rem),
+        radial-gradient(circle at 85% 10%, rgba(130, 156, 255, 0.10),
+          transparent 30rem),
+        var(--bg);
+      line-height: 1.65;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 64px 0 96px;
+    }
+
+    header {
+      max-width: 900px;
+      margin-bottom: 42px;
+    }
+
+    .eyebrow {
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin: 0 0 18px;
+      font-size: clamp(2.4rem, 7vw, 5.2rem);
+      line-height: 1;
+      letter-spacing: -0.055em;
+    }
+
+    .lede {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.16rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 32px 0;
+    }
+
+    .card,
+    .section,
+    table {
+     /* border: 1px solid var(--line);
+      background: linear-gradient(
+        145deg,
+        rgba(17, 24, 43, 0.96),
+        rgba(21, 29, 53, 0.96)
+      );*/
+      border-radius: 18px;
+    }
+
+    .card { padding: 24px; }
+
+    .card h2 {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 1.15rem;
+    }
+
+    .card:nth-child(2) h2 { color: var(--accent-2); }
+
+    h3 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+    }
+
+    p { margin: 0 0 14px; }
+
+    .formula {
+      margin: 18px 0 20px;
+      padding: 18px 20px;
+      overflow-x: auto;
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      background: rgba(5, 9, 20, 0.52);
+      color: #f7f9ff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.18rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .section {
+      margin-top: 18px;
+      padding: 30px;
+    }
+
+    /*.section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }*/
+
+    ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+    }
+
+    li + li { margin-top: 8px; }
+
+    table {
+      width: 100%;
+      margin: 26px 0 18px;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th:last-child, td:last-child { border-right: 0; }
+    tr:last-child td { border-bottom: 0; }
+
+    th {
+      color: var(--accent);
+      background: rgba(101, 214, 173, 0.07);
+    }
+
+    .highlight {
+      border: 1px solid rgba(255, 200, 117, 0.38);
+      border-radius: 14px;
+      background: rgba(255, 200, 117, 0.07);
+      padding: 18px 20px;
+      color: #f6e8ca;
+    }
+
+    .conclusion {
+      margin-top: 18px;
+      /*border: 1px solid rgba(130, 156, 255, 0.38);
+      border-radius: 18px;
+      background: linear-gradient(
+        135deg,
+        rgba(130, 156, 255, 0.12),
+        rgba(101, 214, 173, 0.08)
+      );
+      padding: 30px;*/
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      counter-reset: steps;
+    }
+
+    .step {
+      min-height: 150px;
+     /* padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(5, 9, 20, 0.30);*/
+      counter-increment: steps;
+    }
+
+    .step::before {
+      content: counter(steps);
+      display: grid;
+      width: 32px;
+      height: 32px;
+      margin-bottom: 14px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #09110f;
+      font-weight: 900;
+    }
+
+    footer {
+      margin-top: 28px;
+      color: var(--muted);
+      text-align: right;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 780px) {
+      main {
+        width: min(100% - 28px, 1120px);
+        padding-top: 36px;
+      }
+
+      .grid,
+      .section-grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .section,
+      .conclusion {
+        padding: 22px;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+
+      th, td { min-width: 170px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Quantitative methods</div>
+      <h1>Bayesian vs. Frequentist</h1>
+      <p class="lede">
+        A quant’s perspective: choose the framework based on the decision
+        problem, not ideology. Frequentist methods are strongest for evaluation;
+        Bayesian methods are strongest for decision-making under uncertainty.
+      </p>
+    </header>
+
+    <div class="grid">
+      <article class="card">
+        <h2>Frequentist</h2>
+        <p>
+          The parameter <strong>θ</strong> is fixed and unknown; the data are
+          random realizations from a probability model.
+        </p>
+        <div class="formula">X₁, …, Xₙ ~ P(θ)</div>
+        <p>
+          Outputs are estimates, confidence intervals, and hypothesis tests
+          evaluated by repeated-sample behavior.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>Bayesian</h2>
+        <p>
+          The parameter is uncertain and receives a probability distribution
+          that is updated with observed evidence.
+        </p>
+        <div class="formula">p(θ | X) ∝ p(X | θ) · p(θ)</div>
+        <p>
+          Outputs are posterior distributions over parameters, states, and
+          future outcomes.
+        </p>
+      </article>
+    </div>
+
+    <section class="section">
+      <h3>Frequentist inference</h3>
+      <p>
+        An estimator is evaluated across repeated data-generating experiments.
+        A 95% confidence interval means that the procedure contains the true
+        parameter in 95% of repeated experiments. It does not mean the
+        parameter has a 95% probability of being inside this particular
+        interval.
+      </p>
+
+      <div class="formula">β̂ = (XᵀX)⁻¹Xᵀy</div>
+
+      <div class="section-grid">
+        <div>
+          <strong>Useful for</strong>
+          <ul>
+            <li>Backtesting signal performance</li>
+            <li>Testing whether alpha differs from zero</li>
+            <li>Hypothesis testing and model validation</li>
+            <li>Out-of-sample tests and false-discovery control</li>
+            <li>Regulatory and audit-oriented reporting</li>
+          </ul>
+        </div>
+        <div>
+          <strong>Key concern</strong>
+          <p>
+            Financial data are rarely independent, stationary, or normally
+            distributed. Confidence intervals require robust standard errors
+            or resampling that account for autocorrelation, heteroskedasticity,
+            regimes, and adaptive testing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>Bayesian inference</h3>
+      <p>
+        Bayes’ rule combines prior belief with evidence from the likelihood.
+        The posterior is the state of knowledge after observing the data.
+      </p>
+
+      <div class="formula">
+        p(θ | X) = p(X | θ) · p(θ) / p(X)
+      </div>
+
+      <div class="section-grid">
+        <div>
+          <strong>Useful for</strong>
+          <ul>
+            <li>Small or sparse samples</li>
+            <li>Combining fundamental and market evidence</li>
+            <li>Hierarchical estimation across assets or regions</li>
+            <li>Parameter uncertainty in portfolio construction</li>
+            <li>Sequential updating and probabilistic forecasts</li>
+          </ul>
+        </div>
+        <div>
+          <strong>Sequential updating</strong>
+          <div class="formula">
+            p(θ | X₁:n, Xₙ₊₁) ∝ p(Xₙ₊₁ | θ) · p(θ | X₁:n)
+          </div>
+          <p>
+            The next observation updates today’s posterior into tomorrow’s prior.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>Portfolio optimization</h3>
+      <p>
+        A frequentist mean-variance optimizer uses point estimates and treats
+        them as exact:
+      </p>
+
+      <div class="formula">
+        w* = argmax₍w₎ [wᵀμ̂ − (λ / 2) wᵀΣ̂w]
+      </div>
+
+      <p>
+        A Bayesian formulation integrates over posterior uncertainty rather
+        than plugging in a single estimate:
+      </p>
+
+      <div class="formula">
+        w* = argmax₍w₎ E[p(μ, Σ | X)]
+        [wᵀμ − (λ / 2)wᵀΣw]
+      </div>
+
+      <div class="highlight">
+        Bayesian optimization may shrink positions toward economic priors and
+        penalize investments whose parameters are weakly identified. It does
+        not eliminate uncertainty; it makes uncertainty explicit.
+      </div>
+    </section>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Use frequentist when</th>
+          <th>Use Bayesian when</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>The goal is controlling false discovery</td>
+          <td>Information is sparse</td>
+        </tr>
+        <tr>
+          <td>You need a clear strategy benchmark</td>
+          <td>Outcomes vary across related instruments</td>
+        </tr>
+        <tr>
+          <td>Data are abundant and relatively stable</td>
+          <td>There is defensible economic prior knowledge</td>
+        </tr>
+        <tr>
+          <td>Out-of-sample tests define the decision</td>
+          <td>Capital allocation depends on uncertainty</td>
+        </tr>
+        <tr>
+          <td>Reports require confidence intervals or p-values</td>
+          <td>The output must be a probability or full risk distribution</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <section class="conclusion">
+      <h3>How a quant uses both</h3>
+      <div class="steps">
+        <div class="step">
+          Use frequentist cross-validation and multiple-testing controls to
+          reject fragile signals.
+        </div>
+        <div class="step">
+          Use shrinkage or Bayesian hierarchical models to estimate the
+          remaining signal parameters.
+        </div>
+        <div class="step">
+          Convert posterior uncertainty into position limits, VaR, or robust
+          optimization constraints.
+        </div>
+        <div class="step">
+          Monitor posterior and out-of-sample performance over time.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>Practical conclusion</h3>
+      <p>
+        <strong>Frequentist inference is strongest for evaluation:</strong>
+        validating whether a strategy has predictable evidence of excess
+        performance.
+      </p>
+      <p>
+        <strong>Bayesian inference is strongest for decision-making:</strong>
+        assigning probabilities to uncertain states and allocating capital
+        consistently under those probabilities.
+      </p>
+      <div class="highlight">
+        A Bayesian posterior is not certainty—it is only as credible as the
+        likelihood and prior. Statistical significance is not economic
+        significance. Neither framework replaces out-of-sample validation,
+        transaction costs, data integrity, or model-risk discipline.
+      </div>
+    </section>
+
+    <footer>Quantitative methods · Standalone HTML</footer>
+  </main>
+</body>
+</html>
