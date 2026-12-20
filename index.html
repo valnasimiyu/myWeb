@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Valerian Nasimiyu, a Mathematics and Computer Science student at the Technical University of Mombasa, working on probability, statistics and quantitative finance.">
+<meta name="theme-color" content="#0e0d0b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Valerian Nasimiyu — Mathematician & Computer Scientist">
+<meta property="og:description" content="Probability, statistics and quantitative finance. Writing and projects by Valerian Nasimiyu.">
+<meta property="og:url" content="https://valnasimiyu.github.io/myWeb/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230e0d0b'/%3E%3Ctext x='50' y='70' font-size='64' text-anchor='middle' fill='%23c94a2a' font-family='serif'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
 <title>Valerian Nasimiyu — Mathematician & Computer Scientist</title>
 <link rel="stylesheet" href="valeriandev.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,8 +19,8 @@
 <body>
 
 <!-- NAV -->
-<nav>
-  <a href="#hero" class="nav-logo">VALERIAN-DEV</a>
+<nav aria-label="Main">
+  <a href="#hero" class="nav-logo">VALERIAN NASIMIYU</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -65,7 +72,7 @@
       <div class="section-rule"></div>
       <h2 class="section-title">Thinking in proofs,<br>building in code.</h2>
       <p class="about-blurb">
-        I'm a <strong>Mathematics and computer science student</strong> fascinated by the deep structure underlying both disciplines. My work spans algorithmic complexity, machine learning theory, numerical methods, and pure combinatorics — always searching for the elegant solution lurking beneath the surface.
+        I'm a <strong>Mathematics and computer science student</strong> fascinated by the deep structure underlying both disciplines. My interests span algorithmic complexity, machine learning theory, numerical methods, and combinatorics — always searching for the elegant solution lurking beneath the surface.
       </p>
       <p class="about-blurb">
         Currently pursuing a dual focus on <strong>statistics and quantitative methods</strong>, with emphasis on <strong>probability theory, statistical modelling and computational applications in finance.</strong> I believe the best algorithms are really just theorems in disguise.
@@ -103,167 +110,40 @@
       <div class="section-rule"></div>
       <h2 class="section-title" style="margin-bottom:2rem">Selected Work</h2>
     </div>
-    <div class="filter-bar reveal">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="quant">Quant Finance</button>
-      <button class="filter-btn" data-filter="stats">Statistics</button>
-      <button class="filter-btn" data-filter="ml">ML</button>
-      <button class="filter-btn" data-filter="scientific">Scientific Computing</button>
-    </div>
- 
+
     <div class="projects-grid" id="projectGrid">
- <!--
-      <div class="project-card reveal" data-category="quant"
-        data-title="Options Pricing Engine: Black-Scholes & Monte Carlo"
-        data-tag="Quant Finance"
-        data-desc="A Python pricing engine implementing Black-Scholes closed-form solutions alongside Monte Carlo simulation for European and exotic options, with Greeks computed via finite difference."
+
+      <div class="project-card reveal" role="button" tabindex="0" aria-haspopup="dialog"
+        data-title="Options Pricing Engine: Black-Scholes &amp; Monte Carlo"
+        data-tag="Quant Finance · In progress"
+        data-desc="A Python pricing engine, built from scratch, for European options using the Black-Scholes closed form and Monte Carlo simulation."
         data-stack="Python, NumPy, SciPy, Matplotlib"
-        data-full="This project builds a full options pricing engine from scratch. The analytical Black-Scholes module prices European calls and puts and computes all first- and second-order Greeks (delta, gamma, vega, theta, rho). A Monte Carlo module handles path-dependent exotics (Asian, barrier) using antithetic variates and control variates for variance reduction. Benchmarked against market prices from Yahoo Finance data, with a clean Jupyter notebook interface for experimentation.">
+        data-full="Currently being built. Planned scope: (1) a closed-form Black-Scholes pricer for European calls and puts with the Greeks (delta, gamma, vega, theta, rho); (2) a Monte Carlo pricer with antithetic variates, checked against the closed form; (3) tests and a Jupyter notebook showing convergence as the number of simulated paths grows. Path-dependent options (Asian, barrier) are a possible extension once the core is done. The code and write-up will be linked here when they are published on GitHub.">
         <div class="project-tag">Quant Finance</div>
         <div class="project-thumb project-thumb-1">
           <div class="project-thumb-inner">B-S</div>
         </div>
         <h3 class="project-title">Options Pricing Engine</h3>
-        <p class="project-desc">Black-Scholes & Monte Carlo pricer for European and exotic options, with full Greeks computation.</p>
+        <span class="status-badge">In progress</span>
+        <p class="project-desc">Black-Scholes and Monte Carlo pricer for European options, with Greeks, built from scratch in Python.</p>
         <div class="project-stack">
           <span class="stack-chip">Python</span>
           <span class="stack-chip">NumPy</span>
           <span class="stack-chip">SciPy</span>
           <span class="stack-chip">Matplotlib</span>
-        </div>
-        <div class="project-links">
-          <a href="#" class="project-link" onclick="event.stopPropagation()">GitHub →</a>
-          <a href="#" class="project-link" onclick="event.stopPropagation()">Notebook →</a>
-        </div>
-      </div>
- 
-      <div class="project-card reveal" data-category="stats"
-        data-title="Bayesian Volatility Estimation with MCMC"
-        data-tag="Statistics"
-        data-desc="Bayesian estimation of stochastic volatility in equity time series using Hamiltonian Monte Carlo, fitted to NSE and S&P 500 daily return data."
-        data-stack="Python, PyMC, ArviZ, pandas"
-        data-full="Classical GARCH models treat volatility as deterministic given past data. This project instead models log-volatility as a latent Gaussian process and uses Hamiltonian Monte Carlo (via PyMC) to sample the full posterior. Applied to daily returns of NSE-20 constituents and S&P 500 equities, the model captures fat tails and volatility clustering. Posterior predictive checks and WAIC-based model comparison are included. A key finding: the Bayesian SV model significantly outperforms GARCH-EGARCH on out-of-sample log-likelihood for high-volatility regimes.">
-        <div class="project-tag">Statistics</div>
-        <div class="project-thumb project-thumb-2">
-          <div class="project-thumb-inner">σ²</div>
-        </div>
-        <h3 class="project-title">Bayesian Stochastic Volatility</h3>
-        <p class="project-desc">HMC-based posterior inference for latent volatility in equity returns — outperforming GARCH on tail regimes.</p>
-        <div class="project-stack">
-          <span class="stack-chip">Python</span>
-          <span class="stack-chip">PyMC</span>
-          <span class="stack-chip">ArviZ</span>
-          <span class="stack-chip">pandas</span>
-        </div>
-        <div class="project-links">
-          <a href="#" class="project-link" onclick="event.stopPropagation()">GitHub →</a>
-          <a href="#" class="project-link" onclick="event.stopPropagation()">Report →</a>
         </div>
       </div>
 
-      <div class="project-card reveal" data-category="quant"
-        data-title="Mean-Variance Portfolio Optimiser"
-        data-tag="Quant Finance"
-        data-desc="An interactive Markowitz efficient frontier tool with shrinkage estimators for the covariance matrix, applied to a universe of 50 African and global equities."
-        data-stack="Python, cvxpy, pandas, Plotly"
-        data-full="Classic mean-variance optimisation is notoriously sensitive to estimation error in expected returns and covariance. This project implements the full Markowitz framework alongside Ledoit-Wolf shrinkage for the covariance matrix and James-Stein shrinkage for returns, dramatically improving out-of-sample Sharpe ratios. Applied to a 50-stock universe including NSE, JSE, and S&P constituents. An interactive Plotly dashboard lets users explore the efficient frontier, adjust constraints (long-only, sector limits), and compare portfolios under different risk aversions.">
-        <div class="project-tag">Quant Finance</div>
-        <div class="project-thumb project-thumb-3">
-          <div class="project-thumb-inner">Σ⁻¹</div>
-        </div>
-        <h3 class="project-title">Mean-Variance Portfolio Optimiser</h3>
-        <p class="project-desc">Markowitz efficient frontier with Ledoit-Wolf shrinkage applied to African and global equity universes.</p>
-        <div class="project-stack">
-          <span class="stack-chip">Python</span>
-          <span class="stack-chip">cvxpy</span>
-          <span class="stack-chip">pandas</span>
-          <span class="stack-chip">Plotly</span>
-        </div>
-        <div class="project-links">
-          <a href="#" class="project-link" onclick="event.stopPropagation()">GitHub →</a>
-          <a href="#" class="project-link" onclick="event.stopPropagation()">Demo →</a>
-        </div>
-      </div>
- 
-      <div class="project-card reveal" data-category="stats"
-        data-title="Causal Inference in Financial Panel Data"
-        data-tag="Statistics"
-        data-desc="Applying difference-in-differences and synthetic control methods to estimate the causal effect of CBK interest rate policy changes on Kenyan bank lending rates."
-        data-stack="R, tidyverse, Synth, ggplot2"
-        data-full="This project asks: when the Central Bank of Kenya adjusts its benchmark rate, how much of the change passes through to commercial lending rates, and how quickly? Using a panel of monthly lending-rate data across 12 Kenyan banks from 2015–2025, a difference-in-differences design exploits the timing of policy shocks. A synthetic control is constructed from regional peer banks as a robustness check. Results suggest a ~60% pass-through within 3 months, with significant heterogeneity by bank size. The analysis is fully reproducible in R with a clean rmarkdown report.">
-        <div class="project-tag">Statistics</div>
-        <div class="project-thumb project-thumb-4">
-          <div class="project-thumb-inner">DiD</div>
-        </div>
-        <h3 class="project-title">Causal Inference: CBK Rate Pass-Through</h3>
-        <p class="project-desc">DiD and synthetic control to estimate interest rate pass-through in Kenyan commercial banking.</p>
-        <div class="project-stack">
-          <span class="stack-chip">R</span>
-          <span class="stack-chip">tidyverse</span>
-          <span class="stack-chip">Synth</span>
-          <span class="stack-chip">ggplot2</span>
-        </div>
-        <div class="project-links">
-          <a href="#" class="project-link" onclick="event.stopPropagation()">GitHub →</a>
-          <a href="#" class="project-link" onclick="event.stopPropagation()">Report →</a>
-        </div>
-      </div>
- 
-      <div class="project-card reveal" data-category="ml"
-        data-title="LSTM vs Transformer for FX Rate Forecasting"
-        data-tag="Machine Learning"
-        data-desc="Comparative study of LSTM and Transformer architectures for short-horizon USD/KES and EUR/KES exchange rate forecasting, evaluated on directional accuracy and Sharpe of a signal-based strategy."
-        data-stack="Python, PyTorch, pandas, yfinance"
-        data-full="Exchange rate forecasting is a notoriously hard problem, with most linear models failing to beat a random walk. This project trains and compares LSTM and Transformer (encoder-only) models on 5 years of daily USD/KES and EUR/KES data, using technical features alongside macro variables (CBK rate, CPI, trade balance). The Transformer modestly outperforms LSTM on directional accuracy (54.8% vs 53.1%) and the signal-based paper trading Sharpe (0.71 vs 0.58). Walk-forward validation is used throughout to prevent data leakage.">
-        <div class="project-tag">Machine Learning</div>
-        <div class="project-thumb project-thumb-5">
-          <div class="project-thumb-inner">FX</div>
-        </div>
-        <h3 class="project-title">LSTM vs Transformer: FX Forecasting</h3>
-        <p class="project-desc">Deep learning for USD/KES rate prediction — walk-forward validation, signal Sharpe evaluation.</p>
-        <div class="project-stack">
-          <span class="stack-chip">PyTorch</span>
-          <span class="stack-chip">Python</span>
-          <span class="stack-chip">pandas</span>
-          <span class="stack-chip">yfinance</span>
-        </div>
-        <div class="project-links">
-          <a href="#" class="project-link" onclick="event.stopPropagation()">GitHub →</a>
-          <a href="#" class="project-link" onclick="event.stopPropagation()">Writeup →</a>
-        </div>
-      </div>
- 
-      <div class="project-card reveal" data-category="scientific"
-        data-title="Yield Curve Fitting: Nelson-Siegel & Cubic Splines"
-        data-tag="Scientific Computing"
-        data-desc="Numerical fitting of government bond yield curves using Nelson-Siegel-Svensson parametric models and natural cubic splines, applied to Kenyan Treasury bond data."
-        data-stack="Python, SciPy, NumPy, Matplotlib"
-        data-full="Yield curve construction is a fundamental task in fixed income. This project implements and compares two approaches: the Nelson-Siegel-Svensson parametric model (fitted via nonlinear least squares) and natural cubic spline interpolation on observed par yields. Applied to weekly CBK Treasury bond auction data (2020–2025), both methods are evaluated on in-sample fit and out-of-sample interpolation at unobserved maturities. A bootstrapping procedure extracts zero-coupon and forward curves. The NSS model is more parsimonious; splines fit better at intermediate maturities but can oscillate.">
-        <div class="project-tag">Scientific Computing</div>
-        <div class="project-thumb project-thumb-6">
-          <div class="project-thumb-inner">r(t)</div>
-        </div>
-        <h3 class="project-title">Yield Curve Fitting</h3>
-        <p class="project-desc">Nelson-Siegel-Svensson and cubic spline yield curves on Kenyan Treasury data — with zero-coupon bootstrapping.</p>
-        <div class="project-stack">
-          <span class="stack-chip">Python</span>
-          <span class="stack-chip">SciPy</span>
-          <span class="stack-chip">NumPy</span>
-          <span class="stack-chip">Matplotlib</span>
-        </div>
-        <div class="project-links">
-          <a href="#" class="project-link" onclick="event.stopPropagation()">GitHub →</a>
-        </div>
-      </div>
-    -->
     </div>
+
+    <p class="projects-next">More projects will appear here as I finish them. Next on the list: mean-variance portfolio optimisation with covariance shrinkage, and yield curve fitting on Kenyan Treasury data.</p>
   </div>
 </section>
- 
+
 <!-- PROJECT MODAL -->
-<div class="modal-overlay" id="projectModal" onclick="closeModal(event)">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal()">✕ Close</button>
+<div class="modal-overlay" id="projectModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+    <button type="button" class="modal-close" id="modalClose">✕ Close</button>
     <div class="modal-tag" id="modal-tag"></div>
     <h2 class="modal-title" id="modal-title"></h2>
     <p class="modal-body" id="modal-body"></p>
@@ -271,7 +151,7 @@
     <div class="project-links" id="modal-links"></div>
   </div>
 </div>
- 
+
 <!-- BLOG -->
 <section id="blog">
   <div class="reveal">
@@ -312,7 +192,7 @@
       <div class="section-label">Résumé</div>
       <div class="section-rule"></div>
       <h2 class="section-title" style="font-size:2rem;margin-bottom:1.5rem">Background</h2>
-      <a href="Valerian Nasimiyu (1).pdf" class="resume-download-btn">
+      <a href="Valerian%20Nasimiyu%20(1).pdf" class="resume-download-btn">
         ↓ Download PDF
       </a>
       <p class="resume-note">Last updated December 2026</p>
@@ -324,17 +204,26 @@
         <div class="timeline-content">
           <h4>BSc Mathematics & Computer Science</h4>
           <div class="tl-where">Technical University of Mombasa - KENYA</div>
-          <p>Currently in my third year, maintaining a strong academic record while engaging in research projects.</p>
+          <p>Third year, expected graduation 2028. Focus on probability, statistics and quantitative finance.</p>
         </div>
       </div>
-     
-        <div class="timeline-item">
+
+      <div class="timeline-item">
         <div class="timeline-year">2023</div>
         <div class="timeline-content">
           <h4>Kenya Certificate of Secondary Education</h4>
-          <div class="tl-where">ST. JOSEPH'S GIRLS NATIONAL - KAPSABET,  KENYA</div>
+          <div class="tl-where">St. Joseph's Girls National School - Kapsabet, Kenya</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">Outreach</div>
+        <div class="timeline-content">
+          <h4>Programming workshop facilitator</h4>
+          <div class="tl-where">Secondary school students</div>
           <p>Led workshops on programming fundamentals for 40+ secondary school students. Designed problem sets drawing on mathematical intuition.</p>
         </div>
+      </div>
     </div>
   </div>
 </section>
@@ -348,7 +237,7 @@
     <p class="contact-tagline">Open to research collaborations, interesting problems, and good coffee.</p>
     <a href="mailto:wafulavalerian6@gmail.com" class="contact-email">wafulavalerian6@gmail.com</a>
     <div class="social-row">
-      <a href="https://github.com/valnasimiyu" class="social-link">GitHub</a>
+      <a href="https://github.com/valnasimiyu" class="social-link" rel="noopener">GitHub</a>
     </div>
   </div>
 </section>

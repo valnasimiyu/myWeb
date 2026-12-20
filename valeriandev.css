@@ -1,4 +1,3 @@
-
 :root {
     --ink: #0e0d0b;
     --paper: #f5f1eb;
@@ -47,8 +46,7 @@
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--rule);
   }
-
-  .nav-logo {
+ .nav-logo {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 0.78rem;
     font-weight: 500;
@@ -992,3 +990,40 @@
     section { padding: 5rem 1.5rem; }
     footer { flex-direction: column; text-align: center; }
   }
+/* ---------- Additions: status badge, roadmap note, focus, reduced motion ---------- */
+.status-badge {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.2rem 0.6rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
+.projects-next {
+  margin-top: 2rem;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.05rem;
+  color: var(--steel);
+  max-width: 640px;
+}
+
+.project-card:focus-visible,
+.modal-close:focus-visible,
+.filter-btn:focus-visible,
+.nav-links a:focus-visible,
+.project-link:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+}
+
+.modal-box:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
